@@ -17,4 +17,8 @@ function validateUser(email, password) {
   return { success: true, user: { email } };
 }
 
-module.exports = { validateUser, CONFIG };
+function getDashboardData(userId) {
+  return { userId, data: [], loading: false };
+}
+
+module.exports = { validateUser, getDashboardData, CONFIG };
