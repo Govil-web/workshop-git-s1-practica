@@ -17,4 +17,14 @@ function validateUser(email, password) {
   return { success: true, user: { email } };
 }
 
-module.exports = { validateUser, CONFIG };
+function login(email, password) {
+  const validation = validateUser(email, password);
+  if (!validation.success) return validation;
+  try {
+    return { success: true, token: 'jwt-placeholder', timeout: CONFIG.timeout };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+module.exports = { validateUser, login, CONFIG };
