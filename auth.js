@@ -20,7 +20,11 @@ function validateUser(email, password) {
 function login(email, password) {
   const validation = validateUser(email, password);
   if (!validation.success) return validation;
-  return { success: true, token: 'jwt-placeholder' };
+  try {
+    return { success: true, token: 'jwt-placeholder', timeout: CONFIG.timeout };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
 }
 
 module.exports = { validateUser, login, CONFIG };
