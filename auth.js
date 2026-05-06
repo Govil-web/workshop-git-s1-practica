@@ -9,7 +9,7 @@ const CONFIG = {
 
 function validateUser(email, password) {
   if (!email || !password) {
-    return { success: false, error: 'Campos requeridos' };
+    return { success: false, error: 'Campos de prueba' };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { success: false, error: 'Email inválido' };
