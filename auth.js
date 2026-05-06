@@ -1,6 +1,20 @@
-function login(user, password) {
-  if (!user || !password) throw new Error("Missing credentials");
-  return user === "admin" && password === "1234";
+// Módulo de autenticación
+// Workshop Git S2 — Sesión: Ramas que no duelen
+
+const CONFIG = {
+  timeout: 3000,
+  maxRetries: 3,
+  endpoint: '/api/auth'
+};
+
+function validateUser(email, password) {
+  if (!email || !password) {
+    return { success: false, error: 'Campos requeridos' };
+  }
+  if (!email.includes('@')) {
+    return { success: false, error: 'Email inválido' };
+  }
+  return { success: true, user: { email } };
 }
 
-module.exports = { login };
+module.exports = { validateUser, CONFIG };
