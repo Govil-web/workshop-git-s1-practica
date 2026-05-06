@@ -2,7 +2,7 @@
 // Workshop Git S2 — Sesión: Ramas que no duelen
 
 const CONFIG = {
-  timeout: 3000,
+  timeout: 5000,
   maxRetries: 3,
   endpoint: '/api/auth'
 };
@@ -18,7 +18,7 @@ function validateUser(email, password) {
 }
 
 function getDashboardData(userId) {
-  return { userId, data: [], loading: false };
+  return { userId, data: [], loading: false, timeout: CONFIG.timeout };
 }
 
 module.exports = { validateUser, getDashboardData, CONFIG };
